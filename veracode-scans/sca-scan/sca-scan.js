@@ -17,15 +17,6 @@ async function scaScan(clone_url, scaAgenToken, scaUrl, sourceBranch, breakBuild
     }
     const scaScanJsonPath = path.join(veracodeArtifactsDir, 'scaScan.json');
 
-    if (brokerMetaData) {
-      const brokerData = JSON.parse(brokerMetaData);
-      const brokerClientUrl = brokerData?.clientUrl;
-      if (brokerClientUrl) {
-        downloadUrl = `${brokerClientUrl}/proxy/download.sourceclear.com/ci.sh`;
-        curlHeaders = '-H "X-Target-Hostname: download.sourceclear.com"';
-      }
-    }
-
     let command = `curl -sSL ${curlHeaders} ${downloadUrl} | sh -s -- scan --url ${clone_url} --ref ${sourceBranch} --json=${scaScanJsonPath} --show-cli --recursive --allow-dirty`;
     if(debug === "true")
       command += ' --debug';
